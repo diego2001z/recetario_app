@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import '../models/meal.dart';
+import '../providers/favorites_provider.dart';
 
 class DetailScreen extends StatelessWidget {
   final Meal meal;
@@ -9,8 +11,18 @@ class DetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    final isFav = context.watch<FavoritesProvider>().isFavorite(meal.id);
     return Scaffold(
-      appBar: AppBar(title: Text(meal.name)),
+      appBar: AppBar(
+        title: Text(meal.name),
+        actions: [
+          IconButton(
+            icon: Icon(isFav ? Icons.favorite : Icons.favorite_border),
+            tooltip: 'Favorito',
+            onPressed: () => context.read<FavoritesProvider>().toggle(meal),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

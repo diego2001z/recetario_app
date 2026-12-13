@@ -4,6 +4,7 @@ import '../services/meal_service.dart';
 import '../widgets/error_view.dart';
 import '../widgets/meal_card.dart';
 import 'detail_screen.dart';
+import 'favorites_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -51,7 +52,19 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Recetario')),
+            appBar: AppBar(
+        title: const Text('Recetario'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.favorite),
+            tooltip: 'Favoritos',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const FavoritesScreen()),
+            ),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Padding(
