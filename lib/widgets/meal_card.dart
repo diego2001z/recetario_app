@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/meal.dart';
 
 class MealCard extends StatelessWidget {
@@ -27,7 +27,7 @@ class MealCard extends StatelessWidget {
               width: 96,
               height: 96,
               fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => const SizedBox(
+              errorBuilder: (_, _, _) => const SizedBox(
                 width: 96,
                 height: 96,
                 child: Icon(Icons.restaurant),
@@ -44,7 +44,7 @@ class MealCard extends StatelessWidget {
                 ],
               ),
             ),
-            if (trailing != null) trailing!,
+            ?trailing,
           ],
         ),
       ),
