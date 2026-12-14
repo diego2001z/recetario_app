@@ -13,22 +13,17 @@ class DetailScreen extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final isFav = context.watch<FavoritesProvider>().isFavorite(meal.id);
     return Scaffold(
-      appBar: AppBar(
-        title: Text(meal.name),
-        actions: [
-          IconButton(
-            icon: Icon(isFav ? Icons.favorite : Icons.favorite_border),
-            tooltip: 'Favorito',
-            onPressed: () => context.read<FavoritesProvider>().toggle(meal),
-          ),
-        ],
-      ),
+      appBar: AppBar(title: Text(meal.name)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
-            child: Image.network(meal.thumbnail, fit: BoxFit.cover),
+            child: SizedBox(
+              height: 240,
+              width: double.infinity,
+              child: Image.network(meal.thumbnail, fit: BoxFit.cover),
+            ),
           ),
           const SizedBox(height: 12),
           Wrap(spacing: 8, children: [
@@ -43,6 +38,16 @@ class DetailScreen extends StatelessWidget {
           const SizedBox(height: 4),
           Text(meal.instructions),
         ],
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: FilledButton.icon(
+            onPressed: () => context.read<FavoritesProvider>().toggle(meal),
+            icon: Icon(isFav ? Icons.favorite : Icons.favorite_border),
+            label: Text(isFav ? 'Quitar de favoritos' : 'Agregar a favoritos'),
+          ),
+        ),
       ),
     );
   }
