@@ -94,18 +94,8 @@ Future<void> toggle(Meal meal) async {
 3. [shared_preferences en pub.dev](https://pub.dev/packages/shared_preferences).
 4. [Migrar a material_ui y cupertino_ui, documentación de Flutter](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui).
 
-## Colaboración
-
-| Pull Request | Autor | Mejora |
-| --- | --- | --- |
-| #PR_1 | @COMPAÑERO_1 | MEJORA_1 |
-| #PR_2 | @COMPAÑERO_2 | MEJORA_2 |
 
 ## Uso de IA
 
 Usé Claude (Anthropic) como apoyo para el aprendizaje y para obtener una guía paso a paso del proyecto, además de ejemplos de código que luego escribí, probé y adapté en Visual Studio Code. Con su ayuda entendí la estructura de carpetas, el consumo de la API con `http`, el manejo de estado con Provider y la resolución de errores como los del analizador de Flutter. Probé la app en Chrome, corregí los errores que aparecieron al ejecutarla y puedo explicar el código que entrego. La declaración completa y firmada está en el informe PDF.
 
-## Enlaces
-
-- **APK:** ENLACE_AL_RELEASE
-- **Video demo:** ENLACE_AL_VIDEO
